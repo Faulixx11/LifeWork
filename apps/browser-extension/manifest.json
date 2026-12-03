@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "LifeWork Guard",
+  "version": "0.2.0",
+  "description": "Voluntary, locally managed website focus rules. No browsing history.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

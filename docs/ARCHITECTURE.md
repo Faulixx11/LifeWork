@@ -1,0 +1,3 @@
+# Architecture
+
+The root hosts a dependency-free web application, with core pure functions, app view/action logic, IndexedDB snapshot storage, content templates and service worker. This deliberately differs from the preferred React/TypeScript monorepo. The optional browser extension is isolated under apps/browser-extension. Browser user data is not synchronized or committed. See feature status for missing release requirements.

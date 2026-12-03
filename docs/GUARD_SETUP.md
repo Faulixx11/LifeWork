@@ -1,3 +1,9 @@
-# Guard
+# LifeWork Guard
 
-The web app records manually entered minutes and exports desired domain rules. It does not automatically measure or enforce device limits. A separately installed extension may implement voluntary website rules. Android and Windows native companion apps are not implemented. Use the operating system's documented screen time tools manually if appropriate. Do not bypass family or parental controls. Always retain access to essential communication, school, health and emergency services.
+The web app only logs manually entered usage and exports domain drafts. It does not enforce limits or measure device usage.
+
+The optional extension is under apps/browser-extension. It has Manifest V3 rules for voluntarily blocking top-level navigation and an allow list. It requests declarativeNetRequest and storage only, does not capture browsing history, passwords or keystrokes, and can clear all its own rules. Imported JSON rules remain a preview until explicitly activated. Test with a nonessential example domain and ensure school, medical and family communications remain accessible. The extension's navigation behavior is not yet verified in a real browser. It does not change or bypass existing family controls.
+
+Chrome documentation: https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest
+
+Android and Windows companion apps are not implemented. Use documented system controls manually; no live integration or remote enforcement is claimed.
