@@ -20,6 +20,8 @@ jobs:
           node-version: '24'
       - run: npm test
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - run: |
           mkdir -p site
           cp index.html style.css app.js core.js db.js content.js sw.js manifest.webmanifest icon.svg .nojekyll site/
