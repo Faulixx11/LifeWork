@@ -1,5 +1,20 @@
-# LifeWork
+# LifeWork · Personal Operating System
 
-Local-first personal operating system for planning, tasks, habits, goals, focus and screen-time management.
+Version 0.2.0 — development release, not complete 1.0.
 
-Development version. No personal data in the repository. Browser and native integrations require separate verification.
+A local-first personal dashboard with task and goal management, automatic day planning, habits, focus timer, manually logged screen time, progression, projects and statistics.
+
+## Run locally
+
+```sh
+npm test
+npm start
+```
+
+Open http://localhost:8080. No external API or login is required. User data is stored in IndexedDB and never committed to this repository. Export backups regularly.
+
+## Website
+
+GitHub Pages: configure Settings → Pages → Deploy from a branch → main / (root), or use a configured Actions workflow. Expected URL: https://faulixx11.github.io/LifeWork/ — availability must be verified.
+
+See [feature status](docs/FEATURE_STATUS.md), [guard setup](docs/GUARD_SETUP.md), [privacy](docs/PRIVACY.md).

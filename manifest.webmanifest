@@ -1,0 +1,17 @@
+{
+  "name": "LifeWork – Personal OS",
+  "short_name": "LifeWork",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101821",
+  "theme_color": "#111a24",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

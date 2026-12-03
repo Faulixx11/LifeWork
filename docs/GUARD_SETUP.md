@@ -1,0 +1,3 @@
+# Guard
+
+The web app records manually entered minutes and exports desired domain rules. It does not automatically measure or enforce device limits. A separately installed extension may implement voluntary website rules. Android and Windows native companion apps are not implemented. Use the operating system's documented screen time tools manually if appropriate. Do not bypass family or parental controls. Always retain access to essential communication, school, health and emergency services.

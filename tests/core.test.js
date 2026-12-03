@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {fresh,validate,planDay,budget,level,threshold,remaining,xp,habitDue,progress,stats} from '../core.js';import {activities,achievements} from '../content.js';
+test('fresh backup',()=>assert.equal(validate(fresh()).version,1));
+test('invalid data rejected',()=>assert.throws(()=>validate({version:1})));
+test('budget milestones',()=>{const s={...fresh().settings,programStart:'2026-01-01'};assert.deepEqual(['2026-01-01','2026-01-08','2026-01-15','2026-01-30'].map(d=>budget(s,d)),[240,210,180,120])});
+test('level boundary',()=>assert.equal(level(threshold(1)).level,2));
+test('timer pause and expiry',()=>{assert.equal(remaining({paused:true,left:300},100),300);assert.equal(remaining({paused:false,end:100},200),0)});
+test('unique habit XP',()=>{const s=fresh();s.logs=[{habitId:'x',date:'2026-01-01'},{habitId:'x',date:'2026-01-01'}];assert.equal(xp(s),15)});
+test('habit paused',()=>assert.equal(habitDue({paused:true,days:[]},'2026-01-01'),false));
+test('goal milestones',()=>assert.equal(progress({milestones:[{done:true},{done:false}]}),50));
+test('fixed event and reserve',()=>{const s={...fresh().settings,start:'09:00',end:'12:00',free:30,break:10};const t={id:'a',title:'A',duration:30,priority:3,done:false};const p=planDay([t,{...t,id:'b',dependencies:['a']}],[{id:'e',title:'E',date:'2026-01-01',start:'09:30',end:'10:00'}],s,'2026-01-01');assert.equal(p.blocks.find(x=>x.id==='a').end,570);assert.ok(p.blocks.find(x=>x.id==='b').start>=600)});
+test('unmet dependency not planned',()=>{const p=planDay([{id:'b',title:'B',duration:30,priority:3,done:false,dependencies:['a']}],[],fresh().settings,'2026-01-01');assert.deepEqual(p.unscheduled,['b'])});
+test('empty stats do not invent entries',()=>assert.equal(stats(fresh(),'2026-01-01','2026-01-07').recordedDays,0));
+test('content counts and IDs',()=>{assert.equal(activities.length,100);assert.equal(new Set(activities.map(a=>a.id)).size,100);assert.equal(achievements.length,60);assert.equal(new Set(achievements.map(a=>a.id)).size,60)});
